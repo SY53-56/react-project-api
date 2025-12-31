@@ -1,31 +1,21 @@
 
 
-import { useSelector } from 'react-redux'
-import './App.css'
-import Result from './components/Result'
-import SearchBar from './components/SearchBar'
-import Tabs from './components/Tabs'
-import { fetchGif } from './api/mediaApi'
 
+import { Route, Routes } from 'react-router'
+import './App.css'
+import Home from "./pages/Home"
+import CollectionPages from "./pages/CollectionPage"
 
 function App() {
-  const { query } = useSelector((state) => state.search)
+
 
   return (
     <>
-      <SearchBar />
+     <Routes>
+      <Route path='/' element={<Home/>}/>
+      <Route path='/collection' element={<CollectionPages/>} />
+     </Routes>
 
-      <div
-        className={`min-h-screen bg-gray-900 text-white ${
-          !query ? "flex items-center justify-center" : ""
-        }`}
-      >
-        <div className="w-full">
-          <Tabs />
-          <Result />
-        </div>
-      
-      </div>
     </>
   )
 }
